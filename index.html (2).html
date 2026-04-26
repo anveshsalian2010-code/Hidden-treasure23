@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hidden Treasure in the Mansion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5eedc;
+    --parchment-dark: #ede0c0;
+    --amber: #c8820a;
+    --amber-glow: #e8a020;
+    --blood: #7a1a1a;
+    --shadow: rgba(10,5,0,0.6);
+    --candle: #fff3c0;
+    --mist: rgba(200,180,140,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0d0a05;
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c8820a' opacity='0.8'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #1c1005 0%, #0d0a05 70%);
+  }
+
+  .mansion-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 900px;
+    opacity: 0.35;
+  }
+
+  .fog-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 180px;
+    background: linear-gradient(to top, rgba(180,150,90,0.18) 0%, transparent 100%);
+    animation: fogDrift 18s ease-in-out infinite alternate;
+  }
+  .fog-layer:nth-child(2) { animation-duration: 25s; animation-delay: -8s; opacity: 0.6; height: 120px; }
+
+  @keyframes fogDrift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-25%); }
+  }
+
+  .candle-flicker {
+    position: absolute;
+    top: 18%;
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(to top, #c8820a, #fff3c0 60%, transparent);
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 2.5s ease-in-out infinite;
+    filter: blur(2px);
+  }
+  .candle-flicker::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -8px;
+    width: 20px;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(255,200,80,0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: flicker 1.8s ease-in-out infinite reverse;
+  }
+  .cf1 { left: 15%; animation-delay: 0s; }
+  .cf2 { left: 82%; animation-delay: 0.7s; }
+  .cf3 { left: 50%; top: 14%; animation-delay: 1.2s; }
+
+  @keyframes flicker {
+    0%,100% { opacity:1; transform: scaleX(1) scaleY(1); }
+    30%      { opacity:0.7; transform: scaleX(0.8) scaleY(1.1); }
+    60%      { opacity:0.9; transform: scaleX(1.1) scaleY(0.95); }
+  }
+
+  .stars {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle, rgba(255,240,180,0.9) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255,240,180,0.5) 1px, transparent 1px);
+    background-size: 150px 120px, 80px 90px;
+    background-position: 20px 10px, 60px 40px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.4; }
+    to   { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    animation: riseIn 2s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes riseIn {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1.1;
+    text-shadow: 0 0 60px rgba(200,130,10,0.5);
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    color: var(--amber-glow);
+    font-style: italic;
+  }
+
+  .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--parchment);
+    opacity: 0.5;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 3rem;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-cue svg { animation: bob 2s ease-in-out infinite; }
+  @keyframes bob {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+  }
+
+  /* ── CHAPTER SYSTEM ── */
+  .chapter-nav {
+    position: fixed;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chapter-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(200,130,10,0.3);
+    border: 1px solid rgba(200,130,10,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .chapter-dot:hover,
+  .chapter-dot.active {
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+  .chapter-dot .dot-label {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .chapter-dot:hover .dot-label { opacity: 1; }
+
+  /* ── STORY WRAPPER ── */
+  #story {
+    background: var(--parchment);
+    position: relative;
+  }
+
+  /* parchment texture overlay */
+  #story::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .chapter-section {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .chapter-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--amber);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.6rem;
+    opacity: 0.8;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #1a0f02;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,130,10,0.25);
+    padding-bottom: 1rem;
+  }
+
+  .chapter-title .skull {
+    color: var(--blood);
+    margin-right: 0.3em;
+    font-style: normal;
+  }
+
+  p.prose {
+    font-size: 1.18rem;
+    line-height: 1.85;
+    color: #2a1a08;
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+
+  p.prose strong {
+    font-weight: 400;
+    color: var(--blood);
+  }
+
+  p.prose em {
+    font-style: italic;
+    color: #4a2e0a;
+  }
+
+  /* ── DROP CAP ── */
+  .drop-cap::first-letter {
+    float: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--amber);
+    text-shadow: 2px 2px 0 rgba(100,50,0,0.2);
+  }
+
+  /* ── LETTER COMPONENT ── */
+  .letter-envelope {
+    margin: 2.5rem 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .letter-envelope:hover { transform: scale(1.01); }
+
+  .envelope-flap {
+    background: var(--parchment-dark);
+    border: 1px solid rgba(140,90,10,0.4);
+    border-radius: 4px 4px 0 0;
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #5a3a10;
+    text-transform: uppercase;
+    font-family: 'Crimson Pro', serif;
+    cursor: pointer;
+    position: relative;
+  }
+  .envelope-flap::after {
+    content: '▾';
+    position: absolute;
+    right: 1.5rem;
+    transition: transform 0.3s ease;
+    color: var(--amber);
+  }
+  .letter-envelope.open .envelope-flap::after {
+    transform: rotate(-180deg);
+  }
+
+  .seal {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blood);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,210,150,0.9);
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(80,0,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .letter-body {
+    background: #fdf6e3;
+    border: 1px solid rgba(140,90,10,0.3);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 2rem 2.5rem;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 29px,
+      rgba(180,140,80,0.18) 29px,
+      rgba(180,140,80,0.18) 30px
+    );
+    pointer-events: none;
+  }
+
+  .letter-envelope.open .letter-body { display: block; }
+
+  .letter-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 2.05;
+    color: #2a180a;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SCENE DIVIDER ── */
+  .scene-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    opacity: 0.5;
+  }
+  .scene-divider::before,
+  .scene-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+  }
+  .scene-divider span {
+    color: var(--amber);
+    font-size: 1.2rem;
+  }
+
+  /* ── ATMOSPHERE BLOCKS ── */
+  .atmosphere {
+    background: rgba(40,15,5,0.07);
+    border-left: 3px solid var(--amber);
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: #4a2800;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  /* ── FINAL DOOR CHOICE ── */
+  .door-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .door {
+    background: #1a0d02;
+    border: 2px solid rgba(200,130,10,0.3);
+    border-radius: 8px 8px 50% 50% / 8px 8px 30% 30%;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    color: var(--parchment);
+  }
+  .door::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(200,130,10,0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .door:hover::before { opacity: 1; }
+  .door:hover {
+    border-color: var(--amber-glow);
+    box-shadow: 0 0 30px rgba(200,130,10,0.25), inset 0 0 20px rgba(200,130,10,0.05);
+    transform: translateY(-4px);
+  }
+  .door-icon { font-size: 2.5rem; display: block; margin-bottom: 0.8rem; }
+  .door-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+  .door-desc {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(240,215,170,0.7);
+    line-height: 1.5;
+  }
+  .door.chosen {
+    border-color: var(--amber-glow);
+    box-shadow: 0 0 50px rgba(200,130,10,0.4);
+  }
+  .door.unchosen { opacity: 0.3; pointer-events: none; }
+
+  /* ── MORAL ── */
+  .moral-card {
+    background: #1a0d02;
+    border: 1px solid rgba(200,130,10,0.3);
+    border-radius: 8px;
+    padding: 2.5rem;
+    margin: 3rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .moral-card::before {
+    content: '☽';
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: rgba(200,130,10,0.15);
+  }
+  .moral-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .moral-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0a05;
+    text-align: center;
+    padding: 3rem;
+    color: rgba(200,160,80,0.4);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--blood), var(--amber-glow));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px var(--amber);
+  }
+
+  /* ── SECTION BREAKS ── */
+  .chapter-break {
+    background: #0d0a05;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+  }
+  .chapter-break-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(200,160,80,0.6);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+  .chapter-break-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(200,130,10,0.08);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .chapter-nav { display: none; }
+    .door-choice { grid-template-columns: 1fr; }
+    p.prose { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ── NAV DOTS ── -->
+<nav class="chapter-nav" aria-label="Chapter navigation">
+  <div class="chapter-dot active" onclick="scrollToSection('hero')" title="Opening"><span class="dot-label">The Letter</span></div>
+  <div class="chapter-dot" onclick="scrollToSection('ch1')" title="ch1"><span class="dot-label">Entering</span></div>
+  <div class="chapter-dot" onclick="scrollToSection('ch2')" title="ch2"><span class="dot-label">First Floor</span></div>
+  <div class="chapter-dot" onclick="scrollToSection('ch3')" title="ch3"><span class="dot-label">The Basement</span></div>
+  <div class="chapter-dot" onclick="scrollToSection('ch4')" title="ch4"><span class="dot-label">The Choice</span></div>
+  <div class="chapter-dot" onclick="scrollToSection('moral')" title="moral"><span class="dot-label">The Moral</span></div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="stars"></div>
+  <div class="fog-layer"></div>
+  <div class="fog-layer"></div>
+  <div class="candle-flicker cf1"></div>
+  <div class="candle-flicker cf2"></div>
+  <div class="candle-flicker cf3"></div>
+
+  <svg class="mansion-silhouette" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Main body -->
+    <rect x="100" y="180" width="700" height="140" fill="#1a0f02"/>
+    <!-- Central tower -->
+    <polygon points="420,60 480,60 500,180 400,180" fill="#1a0f02"/>
+    <rect x="440" y="30" width="20" height="40" fill="#1a0f02"/>
+    <!-- Left wing -->
+    <rect x="80" y="200" width="200" height="120" fill="#1a0f02"/>
+    <!-- Right wing -->
+    <rect x="620" y="200" width="200" height="120" fill="#1a0f02"/>
+    <!-- Left tower -->
+    <polygon points="80,130 130,130 140,200 70,200" fill="#1a0f02"/>
+    <rect x="98" y="105" width="14" height="30" fill="#1a0f02"/>
+    <!-- Right tower -->
+    <polygon points="770,130 820,130 830,200 760,200" fill="#1a0f02"/>
+    <rect x="788" y="105" width="14" height="30" fill="#1a0f02"/>
+    <!-- Windows glowing -->
+    <rect x="200" y="220" width="30" height="40" rx="15" fill="rgba(255,180,40,0.25)"/>
+    <rect x="670" y="220" width="30" height="40" rx="15" fill="rgba(255,180,40,0.18)"/>
+    <rect x="440" y="90" width="20" height="30" rx="10" fill="rgba(255,180,40,0.35)"/>
+    <!-- Fence -->
+    <rect x="0" y="305" width="900" height="15" fill="#0d0a05"/>
+    <line x1="0" y1="305" x2="900" y2="305" stroke="#2a1a05" stroke-width="2"/>
+    <!-- Fence posts -->
+    <script>/* fence posts drawn in JS */</script>
+  </svg>
+
+  <div class="hero-content">
+    <span class="eyebrow">A Tale of Courage &amp; Greed</span>
+    <h1>The Hidden Treasure<br>in the <em>Mansion</em></h1>
+    <div class="scroll-cue">
+      <span>Read the tale</span>
+      <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+        <path d="M8 1v16M2 13l6 6 6-6" stroke="rgba(200,160,80,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<div id="story">
+
+  <!-- Chapter 1: The Letter -->
+  <section id="ch1" class="chapter-section">
+    <span class="chapter-label">Chapter I</span>
+    <h2 class="chapter-title">The Letter on the Ground</h2>
+
+    <p class="prose drop-cap reveal">
+      As I walked towards the old mansion, I stumbled upon a mysterious letter that changed everything.
+      When I grabbed the letter from the ground, there was nothing on the envelope from outside —
+      but inside, <strong>there was a letter.</strong>
+    </p>
+
+    <!-- Letter 1 -->
+    <div class="letter-envelope" id="letter1" onclick="toggleLetter('letter1')">
+      <div class="envelope-flap">
+        <div class="seal">✦</div>
+        A Stranger's Warning — tap to open
+      </div>
+      <div class="letter-body">
+        <p class="letter-text">
+          I don't know who you are, but if you have found this letter, read it carefully.<br><br>
+          This mansion was built several centuries ago. It was owned by a strong King and Queen.
+          They had a lot of treasure somewhere inside the mansion. But after their death, this mansion
+          and the treasure were abandoned. Many people tried to go and steal it,
+          but <strong style="font-style:normal;color:#7a1a1a;">no one ever came back.</strong><br><br>
+          It is said that the King and the Queen are still protecting their treasure and the mansion.
+          I am also one of them who tried to steal it but failed. I have left many letters inside
+          the mansion for you.<br><br>
+          Best of luck.
+        </p>
+      </div>
+    </div>
+
+    <p class="prose reveal">
+      I was too afraid after reading the letter, but I wanted to know if the treasure really existed.
+      <em>But what if the King and the Queen's evil spirits killed or captured me forever inside the mansion like the others?</em>
+      Still, I gathered some courage to go inside.
+    </p>
+
+    <div class="atmosphere reveal">
+      "Nothing new — these types of things usually happen in these types of places."
+    </div>
+  </section>
+
+  <div class="chapter-break">
+    <div class="chapter-break-num">II</div>
+    <p class="chapter-break-title reveal">Inside the Walls</p>
+  </div>
+
+  <!-- Chapter 2: Inside -->
+  <section id="ch2" class="chapter-section">
+    <span class="chapter-label">Chapter II</span>
+    <h2 class="chapter-title"><span class="skull">💀</span> The Mansion Within</h2>
+
+    <p class="prose drop-cap reveal">
+      When I stepped inside the mansion, it was filled with dust, spider webs, broken furniture,
+      and many more things — because it was an abandoned mansion, obviously. It felt a bit different inside.
+      The mansion was so huge from the inside.
+    </p>
+
+    <p class="prose reveal">
+      In the olden times, the architect was awesome because they made many things without any technology.
+      The mansion was so royal; everything was made of gold — the stairs, chairs, tables, everything.
+      This showed that they were very wealthy. <em>I think they were richer than Elon Musk.</em>
+    </p>
+
+    <div class="scene-divider"><span>✦</span></div>
+
+    <p class="prose reveal">
+      But wait — I forgot that I had already entered the mansion. The King and the Queen might have started
+      to target me, and then suddenly <strong>the giant doors of the mansion closed by themselves.</strong>
+      Now I was locked inside.
+    </p>
+
+    <p class="prose reveal">
+      I started to search for the treasure. I went ahead and found many skeletons and skulls.
+      I think these were the people who came here before me.
+      <em>I thought I would also become one of them, but I wouldn't give up.</em>
+    </p>
+
+    <!-- Letter 2 -->
+    <div class="letter-envelope" id="letter2" onclick="toggleLetter('letter2')">
+      <div class="envelope-flap">
+        <div class="seal">✦</div>
+        A Letter Found in the Dark — tap to open
+      </div>
+      <div class="letter-body">
+        <p class="letter-text">
+          I am the same person who wrote the first letter. If you are reading this, that means
+          you are very lucky that you have reached here. There are many things waiting for you,
+          so be careful.
+        </p>
+      </div>
+    </div>
+
+    <p class="prose reveal">
+      I was excited and scared for the things that were ahead. I started climbing to the first floor
+      and heard some noises — but still went up. There were many rooms, so I started searching every room.
+      All the rooms were too good and had many good things inside, but they were all empty.
+      Nothing useful for me.
+    </p>
+
+    <!-- Letter 3 -->
+    <div class="letter-envelope" id="letter3" onclick="toggleLetter('letter3')">
+      <div class="envelope-flap">
+        <div class="seal">✦</div>
+        First Floor Letter — tap to open
+      </div>
+      <div class="letter-body">
+        <p class="letter-text">
+          If you are reading this, then congratulations that you have made it to the first floor.
+          By the way, there is nothing on this floor, so don't waste your time.
+        </p>
+      </div>
+    </div>
+
+    <p class="prose reveal">
+      After reading that letter, I felt a bit upset. So, I went to the second floor. It had many rooms,
+      but all were empty, and this time there was no letter in any of the rooms. So, I went to the next floor,
+      but it was the same. Then I realized that it was the last floor, and I had found nothing in the mansion
+      except for skulls, skeletons, and old stuff.
+    </p>
+
+    <!-- Letter 4 -->
+    <div class="letter-envelope" id="letter4" onclick="toggleLetter('letter4')">
+      <div class="envelope-flap">
+        <div class="seal" style="background:#5a0f0f;">✝</div>
+        The Final Letter — tap to open
+      </div>
+      <div class="letter-body">
+        <p class="letter-text">
+          If you are reading this letter, then I want to tell you that the treasure is in the basement,
+          so go fast. Best of lu—
+        </p>
+      </div>
+    </div>
+
+    <div class="atmosphere reveal" style="border-color: var(--blood); background: rgba(80,0,0,0.06);">
+      He couldn't complete the last word. That meant <strong style="color: var(--blood);">he was dead.</strong>
+      I thought that my time had also come, but I went to the basement.
+    </div>
+  </section>
+
+  <div class="chapter-break">
+    <div class="chapter-break-num">III</div>
+    <p class="chapter-break-title reveal">The Depths Below</p>
+  </div>
+
+  <!-- Chapter 3: Basement -->
+  <section id="ch3" class="chapter-section">
+    <span class="chapter-label">Chapter III</span>
+    <h2 class="chapter-title">The King &amp; Queen</h2>
+
+    <p class="prose drop-cap reveal">
+      I saw something shiny, so I went there — but <strong>there they were.</strong>
+      The King and the Queen, protecting their treasure. They sensed me, or maybe they did not.
+      I did not have the courage to go in, but I still went inside — and then they disappeared.
+    </p>
+
+    <p class="prose reveal">
+      I was just about to take the treasure, but then suddenly the whole room turned into darkness.
+      There were small wall lights that were showing me a path to follow. At the end, there were
+      <strong>two doors</strong> which started to open.
+    </p>
+
+    <p class="prose reveal">
+      I saw two boards on them.
+    </p>
+  </section>
+
+  <!-- Chapter 4: The Choice -->
+  <section id="ch4" class="chapter-section" style="padding-top: 2rem;">
+    <span class="chapter-label">Chapter IV</span>
+    <h2 class="chapter-title">The Two Doors</h2>
+
+    <div class="door-choice">
+      <div class="door" id="door-stay" onclick="chooseDoor('stay')">
+        <span class="door-icon">👑</span>
+        <div class="door-label">Door One</div>
+        <div class="door-desc">"If you want the treasure, then stay."</div>
+      </div>
+      <div class="door" id="door-escape" onclick="chooseDoor('escape')">
+        <span class="door-icon">🌿</span>
+        <div class="door-label">Door Two</div>
+        <div class="door-desc">"You can go out and escape."</div>
+      </div>
+    </div>
+
+    <div id="choice-reveal" style="display:none;">
+      <p class="prose reveal">
+        I decided to go out. When I was entering the door, it really was a way to escape.
+        <em>I thought being too greedy is not good.</em> So, I decided to escape and not be greedy —
+        and I really came out.
+      </p>
+      <p class="prose reveal">
+        Now I understood that others were too greedy for the treasure and stayed in the mansion,
+        after which the King and the Queen might have killed them.
+      </p>
+    </div>
+  </section>
+
+  <!-- Moral -->
+  <section id="moral" class="chapter-section">
+    <div class="moral-card reveal">
+      <span class="moral-title">The Moral of the Story</span>
+      <p class="moral-text">
+        "Being too greedy is never good.<br>
+        Sometimes, walking away is the greatest treasure of all."
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  &mdash; &nbsp; The End &nbsp; &mdash;
+</footer>
+
+<script>
+  // Toggle letters
+  function toggleLetter(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // Door choice
+  function chooseDoor(choice) {
+    const stayDoor = document.getElementById('door-stay');
+    const escapeDoor = document.getElementById('door-escape');
+    const reveal = document.getElementById('choice-reveal');
+
+    if (choice === 'escape') {
+      escapeDoor.classList.add('chosen');
+      stayDoor.classList.add('unchosen');
+    } else {
+      stayDoor.classList.add('chosen');
+      escapeDoor.classList.add('unchosen');
+    }
+    reveal.style.display = 'block';
+    reveal.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    stayDoor.onclick = null;
+    escapeDoor.onclick = null;
+  }
+
+  // Scroll to section
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Progress bar
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav dots
+  const dots = document.querySelectorAll('.chapter-dot');
+  const sections = ['hero', 'ch1', 'ch2', 'ch3', 'ch4', 'moral'];
+  function updateDots() {
+    const scrollY = window.scrollY + window.innerHeight / 2;
+    let active = 0;
+    sections.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) active = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+
+  window.addEventListener('scroll', () => {
+    updateProgress();
+    updateDots();
+  }, { passive: true });
+
+  // Open first letter automatically after 2s for atmosphere
+  setTimeout(() => {
+    const l1 = document.getElementById('letter1');
+    if (l1 && !l1.classList.contains('open')) l1.classList.add('open');
+  }, 2200);
+</script>
+</body>
+</html>
